@@ -31,8 +31,6 @@ layout: default
 (function(){
   const st=document.getElementById('rs-stack'), btn=document.getElementById('rs-flip'), nx=document.getElementById('rs-next');
   const cards=[...st.querySelectorAll('.rs-card')]; let busy=false;
-  function fit(){let h=0;cards.forEach(c=>{h=Math.max(h,c.scrollHeight)});st.style.height=(h+28)+'px'}
-  window.addEventListener('resize',fit); window.addEventListener('load',fit); fit();
   btn.onclick=()=>{ if(busy)return; busy=true;
     const f=st.querySelector('.is-front'), b=st.querySelector('.is-back');
     f.classList.add('whirl-out'); b.classList.add('whirl-in'); btn.classList.add('spin');
