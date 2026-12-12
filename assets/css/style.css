@@ -53,7 +53,7 @@ h2{font-size:clamp(26px,4vw,36px);margin:8px 0 34px;letter-spacing:-.02em}
 footer{text-align:center;color:var(--mut);font-size:12px;padding:30px 0 40px}
 
 /* nav */
-nav.top{position:sticky;top:0;z-index:10;background:rgba(11,15,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav.top .w{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
 nav.top a.brand{font-family:'Space Grotesk';font-size:19px;font-weight:700;color:var(--txt);text-decoration:none}nav.top a.brand i{color:var(--neon);font-style:normal}
 nav.top .links a{font-family:'JetBrains Mono',monospace;color:var(--mut);text-decoration:none;font-size:13px;margin-left:22px}
