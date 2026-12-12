@@ -170,7 +170,7 @@ body.theme-purple{--neon:#b388ff;--neon-rgb:179,136,255;--bg:#0d0a14;--card:#151
 .pf-panel{display:none;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .pf-panel.on{display:grid}
 .pf-panel.from-r{animation:pfR .45s cubic-bezier(.25,1,.4,1)}.pf-panel.from-l{animation:pfL .45s cubic-bezier(.25,1,.4,1)}
-@keyframes pfR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
-@keyframes pfL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes pfR{from{transform:translateX(36px)}to{transform:none}}
+@keyframes pfL{from{transform:translateX(-36px)}to{transform:none}}
 .pf-wide{grid-column:1/-1}.pf-empty{border-style:dashed;background:transparent}
 @media(max-width:700px){.pf-car{gap:6px}.pf-nav{width:34px;height:34px;font-size:18px}.pf-tile{flex-basis:72%}}
