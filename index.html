@@ -32,10 +32,11 @@ layout: default
 <script>
 (function(){
   const f=document.getElementById('rs-flipper'), dots=document.querySelectorAll('#rs-dots span'); let angle=0;
-  function turn(d){ angle+=d*180; f.style.transform='rotateY('+angle+'deg)';
-    const purple=Math.round(angle/180)%2!==0;
-    document.body.classList.toggle('theme-purple',purple);
+  function apply(purple){ document.documentElement.classList.toggle('theme-purple',purple);
+    try{localStorage.setItem('site-theme',purple?'purple':'green')}catch(e){}
     dots[0].classList.toggle('on',!purple); dots[1].classList.toggle('on',purple); }
+  function turn(d){ angle+=d*180; f.style.transform='rotateY('+angle+'deg)'; apply(Math.round(angle/180)%2!==0); }
+  if(document.documentElement.classList.contains('theme-purple')){ f.style.transition='none'; angle=180; f.style.transform='rotateY(180deg)'; dots[0].classList.remove('on'); dots[1].classList.add('on'); requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.transition='')); }
   document.getElementById('rs-prev').onclick=()=>turn(-1);
   document.getElementById('rs-next').onclick=()=>turn(1);
   dots.forEach((d,i)=>d.onclick=()=>{ const purple=Math.round(angle/180)%2!==0; if((i===1)!==purple) turn(1); });

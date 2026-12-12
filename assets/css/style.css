@@ -151,7 +151,7 @@ button.btn:disabled{opacity:.6;cursor:wait}
 @media(max-width:700px){.rs-wrap{gap:8px}.rs-nav{width:36px;height:36px;font-size:20px}.rs-card{padding:22px 20px 26px}}
 /* purple theme (when "Network for AI" faces front) */
 body{transition:background-color .8s ease}
-body.theme-purple{--neon:#b388ff;--neon-rgb:179,136,255;--bg:#0d0a14;--card:#151020;--line:#271e3a;--txt:#ece6f7;--mut:#968bab}
+html.theme-purple{--neon:#b388ff;--neon-rgb:179,136,255;--bg:#0d0a14;--card:#151020;--line:#271e3a;--txt:#ece6f7;--mut:#968bab}
 /* project folders carousel */
 .pf-car{display:flex;align-items:center;gap:14px}
 .pf-track{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 14px;scrollbar-width:none}
