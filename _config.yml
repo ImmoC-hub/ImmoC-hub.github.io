@@ -12,7 +12,7 @@ timezone: Asia/Seoul
 plugins:
   - jekyll-seo-tag
 # Karen chat: paste your Cloudflare Worker URL here (e.g. https://karen.yourname.workers.dev)
-karen_endpoint: ""
+karen_endpoint: "https://karen.ksy96782536.workers.dev"
 exclude:
   - karen-worker
   - README.md
