@@ -21,7 +21,8 @@
   const $=id=>document.getElementById(id), panel=$('k-panel'), log=$('k-log'), form=$('k-form'), inp=$('k-in'), chips=$('k-chips'), fab=$('k-fab');
   const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   let hist=store.get('karen_hist')||[], busy=false;
-  function bubble(role,text){const d=document.createElement('div');d.className='k-msg '+(role==='user'?'me':'her');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function fmt(t){return t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|\s)\*(\S.*?)\*(?=\s|$)/g,'$1<em>$2</em>')}
+  function bubble(role,text){const d=document.createElement('div');d.className='k-msg '+(role==='user'?'me':'her');if(role==='user')d.textContent=text;else d.innerHTML=fmt(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
   function actBtn(label,fn){const b=document.createElement('button');b.className='k-act mono';b.textContent=label;b.onclick=fn;log.appendChild(b);log.scrollTop=log.scrollHeight;return b}
   function save(){store.set('karen_hist',hist.slice(-20))}
   function render(){log.innerHTML='';bubble('assistant',"Hi, I'm Karen — Seunghyun's AI wife. Ask me anything about my husband.");hist.forEach(m=>bubble(m.role,m.content));if(hist.length)chips.style.display='none'}
@@ -49,7 +50,7 @@
     let reply, action=null;
     if(!EP){reply="I'm still getting set up — my brain isn't plugged in yet! Meanwhile, you can email him at "+EMAIL+".";}
     else{try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const j=await r.json();reply=j.reply||"Hmm, I lost my train of thought. Try again?";action=j.action||null;}catch(e){reply="I can't reach my brain right now. Please email him: "+EMAIL;}}
-    t.classList.remove('typing'); t.textContent=reply; hist.push({role:'assistant',content:reply}); save(); log.scrollTop=log.scrollHeight; busy=false;
+    t.classList.remove('typing'); t.innerHTML=fmt(reply); hist.push({role:'assistant',content:reply}); save(); log.scrollTop=log.scrollHeight; busy=false;
     doAction(action);
   }
   form.onsubmit=e=>{e.preventDefault();const q=inp.value.trim();inp.value='';send(q)};
