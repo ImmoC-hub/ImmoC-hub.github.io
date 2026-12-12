@@ -171,3 +171,4 @@ button.btn:disabled{opacity:.6;cursor:wait}
 @keyframes pfIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .pf-empty{border-style:dashed;background:transparent}
 @media(max-width:600px){.pf-s{display:none}.pf summary{flex-wrap:wrap}.pf-t{flex:1}}
+.pf-wide{grid-column:1/-1}
