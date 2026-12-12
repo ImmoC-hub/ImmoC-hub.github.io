@@ -89,7 +89,14 @@ layout: default
 </div></section>
 
 
-<section id="blog"><div class="lb mono">05 / BLOG</div><h2>Notes &amp; small things</h2>
+<section id="prizes"><div class="lb mono">05 / PRIZES</div><h2>Prizes &amp; awards</h2>
+<div class="pz-list">
+  <div class="pz"><svg class="pz-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 2h8l-2 6h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="15" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 14.3l2-.3z" fill="currentColor"/></svg><div class="pz-body"><h4>DevDay Algorithm Contest <span class="pz-x mono">×3</span></h4><p>Encouragement Award · Chungnam National University</p><div class="pz-terms mono"><span>2025 Fall</span><span>2026 Spring</span><span>2026 Fall</span></div></div></div>
+  <div class="pz"><svg class="pz-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 2h8l-2 6h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="15" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 14.3l2-.3z" fill="currentColor"/></svg><div class="pz-body"><h4>Creative Project Design Competition</h4><p>Encouragement Award · Chungnam National University</p><div class="pz-terms mono"><span>2025 Fall</span></div></div></div>
+  <div class="pz"><svg class="pz-ic" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 2h8l-2 6h-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="15" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l1 2 2 .3-1.5 1.4.4 2.1-1.9-1-1.9 1 .4-2.1L9 14.3l2-.3z" fill="currentColor"/></svg><div class="pz-body"><h4>Distinguished Service Award</h4><p>For serving as Vice President of ADMIN, the Agent AI Club at Chungnam National University</p></div></div>
+</div></section>
+
+<section id="blog"><div class="lb mono">06 / BLOG</div><h2>Notes &amp; small things</h2>
 <div class="posts" style="padding-bottom:0">{% for post in site.posts limit:3 %}<a class="post-item" href="{{ post.url | relative_url }}"><div class="pd mono">{{ post.date | date: "%Y.%m.%d" }}</div><div><h3>{{ post.title }}</h3><p>{{ post.summary | default: post.excerpt | strip_html | truncate: 140 }}</p></div></a>{% endfor %}</div>
 <a class="btn b2" style="display:inline-block;margin-top:20px" href="{{ '/blog/' | relative_url }}">All posts →</a></section>
 

@@ -178,3 +178,11 @@ html.theme-purple{--neon:#b388ff;--neon-rgb:179,136,255;--bg:#0d0a14;--card:#151
 .motto p{font-family:'Space Grotesk',Pretendard;font-size:clamp(22px,3.2vw,32px);font-weight:500;line-height:1.35;letter-spacing:-.01em;max-width:820px;margin:0 auto;background:linear-gradient(90deg,var(--txt),var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
 .motto cite{display:block;margin-top:14px;font-style:normal;font-size:12.5px;color:var(--mut);letter-spacing:.04em}
 .pf-tile small.pf-role{color:var(--neon);opacity:.85;margin-top:2px}
+/* prizes */
+.pz-list{display:flex;flex-direction:column;gap:12px}
+.pz{display:flex;gap:18px;align-items:flex-start;padding:20px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card);transition:.25s}
+.pz:hover{border-color:var(--neon);transform:translateY(-2px)}
+.pz-ic{flex:none;color:var(--neon);margin-top:2px;filter:drop-shadow(0 0 6px rgba(var(--neon-rgb),.45))}
+.pz-body h4{font-size:17px;margin-bottom:3px}.pz-body p{color:var(--mut);font-size:14px}
+.pz-x{font-size:12px;color:var(--neon);margin-left:6px;padding:1px 8px;border-radius:99px;background:rgba(var(--neon-rgb),.1)}
+.pz-terms{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pz-terms span{font-size:11.5px;padding:3px 10px;border-radius:99px;border:1px solid rgba(var(--neon-rgb),.35);color:var(--neon)}
