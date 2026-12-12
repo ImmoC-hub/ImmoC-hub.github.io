@@ -9,34 +9,36 @@ layout: default
 <section id="research"><div class="lb mono">01 / RESEARCH</div><h2 style="margin-bottom:10px">Research interests</h2>
 <p class="rs-sub mono">Network <span>×</span> Agent AI <em>for industrial environments</em></p>
 <div class="rs-wrap">
-  <div class="rs-stack" id="rs-stack">
-    <article class="rs-card rs-green is-front" data-name="AI for Network">
+  <button class="rs-nav" id="rs-prev" type="button" aria-label="Previous research direction">‹</button>
+  <div class="rs-scene"><div class="rs-flipper" id="rs-flipper">
+    <article class="rs-card rs-green rs-face rs-front">
       <div class="rs-tag mono">AI FOR NETWORK</div>
       <h3>AI agents that run the network</h3>
       <p>Using LLM-based agents to observe, diagnose and operate industrial networks, so the network can look after itself.</p>
       <div class="rs-ex"><span class="mono">EXAMPLE</span><b>Autonomous network-operations agent</b><p>Detects a fault on the factory network, traces the root cause through traffic and device logs, and proposes a fix.</p></div>
       <div class="chips mono"><span>LLM Agents</span><span>MCP</span><span>Network Ops</span></div>
     </article>
-    <article class="rs-card rs-purple is-back" data-name="Network for AI">
+    <article class="rs-card rs-purple rs-face rs-back">
       <div class="rs-tag mono">NETWORK FOR AI</div>
       <h3>Networks built for AI agents</h3>
       <p>As agents take over factory floors, the network has to carry agent-to-agent and agent-to-machine traffic reliably and on time.</p>
       <div class="rs-ex"><span class="mono">EXAMPLE</span><b>Agent-to-agent communication design</b><p>How factory agents and machines should connect, and which data flows get priority when the network is busy.</p></div>
       <div class="chips mono"><span>Agent Traffic</span><span>Industrial Networks</span><span>Smart Factory</span></div>
     </article>
-  </div>
-  <button class="rs-flip mono" id="rs-flip" type="button" aria-label="Show the other research direction"><span class="rs-ic">↻</span><span id="rs-next">Network for AI</span></button>
+  </div></div>
+  <button class="rs-nav" id="rs-next" type="button" aria-label="Next research direction">›</button>
 </div>
+<div class="rs-dots mono" id="rs-dots"><span class="on">AI for Network</span><span>Network for AI</span></div>
 <script>
 (function(){
-  const st=document.getElementById('rs-stack'), btn=document.getElementById('rs-flip'), nx=document.getElementById('rs-next');
-  const cards=[...st.querySelectorAll('.rs-card')]; let busy=false;
-  btn.onclick=()=>{ if(busy)return; busy=true;
-    const f=st.querySelector('.is-front'), b=st.querySelector('.is-back');
-    f.classList.add('whirl-out'); b.classList.add('whirl-in'); btn.classList.add('spin');
-    setTimeout(()=>{f.classList.replace('is-front','is-back'); b.classList.replace('is-back','is-front');},350);
-    setTimeout(()=>{f.classList.remove('whirl-out'); b.classList.remove('whirl-in'); btn.classList.remove('spin'); nx.textContent=f.dataset.name; busy=false;},750);
-  };
+  const f=document.getElementById('rs-flipper'), dots=document.querySelectorAll('#rs-dots span'); let angle=0;
+  function turn(d){ angle+=d*180; f.style.transform='rotateY('+angle+'deg)';
+    const purple=Math.round(angle/180)%2!==0;
+    document.body.classList.toggle('theme-purple',purple);
+    dots[0].classList.toggle('on',!purple); dots[1].classList.toggle('on',purple); }
+  document.getElementById('rs-prev').onclick=()=>turn(-1);
+  document.getElementById('rs-next').onclick=()=>turn(1);
+  dots.forEach((d,i)=>d.onclick=()=>{ const purple=Math.round(angle/180)%2!==0; if((i===1)!==purple) turn(1); });
 })();
 </script>
 </section>
