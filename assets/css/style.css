@@ -123,3 +123,5 @@ button.btn:disabled{opacity:.6;cursor:wait}
 .gb-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.gb-head b{font-size:15px}.gb-head span{color:var(--neon);font-size:12px}
 .gb-item p{color:#cfd8c9;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
 .gb-empty{color:var(--mut);font-size:13px;padding:10px 0}
+.st-link{text-decoration:none;color:inherit;transition:.2s}.st-link:hover{border-color:var(--neon);transform:translateY(-3px)}
+.lablink{color:var(--neon);text-decoration:none;font-weight:600}.lablink:hover{text-decoration:underline}

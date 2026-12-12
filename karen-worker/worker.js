@@ -17,7 +17,7 @@ const PROFILE = `
 PUBLIC FACTS ABOUT SEUNGHYUN IM (your husband). Use only these facts.
 - Name: Seunghyun Im (Korean: 임승현). Based in Daejeon, Korea.
 - Computer science undergraduate at Chungnam National University (CNU), Korea, on a combined B.S./M.S. track.
-- Lab: Prof. Youngseok Lee's lab (DNLab) at CNU. Admitted to the combined B.S./M.S. program, Network & Security.
+- Lab: Prof. Youngseok Lee's lab (DNLab, Data Networks Lab) at CNU; lab website: dnlab.cs-cnu.org. Admitted to the combined B.S./M.S. program, Network & Security.
 - Research domain: networking for AI agents in industrial environments ("networks for AI"). Focus first on agent-to-agent and agent-to-machine data flows; smart factories are the motivating case, aiming to generalize to industrial settings broadly.
 - Research interests: (1) how network conditions (latency, loss, bandwidth) affect the performance of AI agents in factories; (2) MCP-based LLM agents that analyze traffic traces and device logs; (3) edge and IoT, learned hands-on from socket programming to MQTT to Raspberry Pi IoT.
 - Broader interests: telecommunications, compilers, cryptography, distributed systems; Physical AI and smart-factory digital twins.
