@@ -25,7 +25,7 @@
   function bubble(role,text){const d=document.createElement('div');d.className='k-msg '+(role==='user'?'me':'her');if(role==='user')d.textContent=text;else d.innerHTML=fmt(text);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
   function actBtn(label,fn){const b=document.createElement('button');b.className='k-act mono';b.textContent=label;b.onclick=fn;log.appendChild(b);log.scrollTop=log.scrollHeight;return b}
   function save(){store.set('karen_hist',hist.slice(-20))}
-  function render(){log.innerHTML='';bubble('assistant',"Hi, I'm Karen — Seunghyun's AI wife. Ask me anything about my husband.");hist.forEach(m=>bubble(m.role,m.content));if(hist.length)chips.style.display='none'}
+  function render(){log.innerHTML='';bubble('assistant',"Hmph. I'm Karen, Seunghyun's AI wife. You want to know about my husband? ...Fine, ask away.");hist.forEach(m=>bubble(m.role,m.content));if(hist.length)chips.style.display='none'}
   function open(){panel.hidden=false;fab.classList.add('on');store.set('karen_open',true);setTimeout(()=>inp.focus(),50)}
   function close(){panel.hidden=true;fab.classList.remove('on');store.set('karen_open',false)}
   fab.onclick=()=>panel.hidden?open():close(); $('k-close').onclick=close;
