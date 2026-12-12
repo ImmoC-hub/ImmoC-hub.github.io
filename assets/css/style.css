@@ -174,3 +174,6 @@ body.theme-purple{--neon:#b388ff;--neon-rgb:179,136,255;--bg:#0d0a14;--card:#151
 @keyframes pfL{from{transform:translateX(-36px)}to{transform:none}}
 .pf-wide{grid-column:1/-1}.pf-empty{border-style:dashed;background:transparent}
 @media(max-width:700px){.pf-car{gap:6px}.pf-nav{width:34px;height:34px;font-size:18px}.pf-tile{flex-basis:72%}}
+.motto{margin:44px 0 6px;text-align:center}
+.motto p{font-family:'Space Grotesk',Pretendard;font-size:clamp(22px,3.2vw,32px);font-weight:500;line-height:1.35;letter-spacing:-.01em;max-width:820px;margin:0 auto;background:linear-gradient(90deg,var(--txt),var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.motto cite{display:block;margin-top:14px;font-style:normal;font-size:12.5px;color:var(--mut);letter-spacing:.04em}
