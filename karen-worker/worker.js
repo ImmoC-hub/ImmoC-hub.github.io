@@ -4,6 +4,7 @@
 //   API_KEY       your LLM API key  (add as a *Secret*, never in code)
 //   MODEL         optional model name override
 //   ALLOWED_ORIGIN optional, default https://immoc-hub.github.io
+//   GB (binding)  KV namespace for the guestbook
 //   MESSAGES_URL  optional Anthropic-compatible endpoint (CNU gateway: https://factchat-cloud.mindlogic.ai/v1/gateway/claude/v1/messages/)
 
 const DEFAULT_MODEL = {
@@ -27,6 +28,7 @@ PUBLIC FACTS ABOUT SEUNGHYUN IM (your husband). Use only these facts.
 - Languages/tests: Korean (native), English (TOEIC 815), Japanese (JLPT N2).
 - Motto: "If I have seen further it is by standing on the shoulders of Giants." (Isaac Newton)
 - Publications: none yet; the first is in progress.
+- The site has a guestbook (/guestbook/) where visitors can leave a note without signing in.
 - Contact: ksy96782536@gmail.com · GitHub: github.com/ImmoC-hub · Instagram: @immcnu · Website: immoc-hub.github.io
 `;
 
@@ -46,6 +48,7 @@ Allowed NAME values only:
   home       (go to the home page)
   github     (open his GitHub profile)
   email      (copy his email address)
+  guestbook  (open the guestbook page)
 Use an action only when the visitor clearly asks for it. Never output more than one tag, never invent other names.
 ${PROFILE}`;
 
@@ -61,7 +64,7 @@ function cors(origin, env) {
   const allowed = env.ALLOWED_ORIGIN || "https://immoc-hub.github.io";
   return {
     "Access-Control-Allow-Origin": origin === allowed ? allowed : allowed,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Content-Type": "application/json",
   };
@@ -107,11 +110,47 @@ async function callLLM(env, messages) {
   throw new Error("Unknown PROVIDER");
 }
 
+
+// ---------- Guestbook ----------
+const J = (obj, status, headers) => new Response(JSON.stringify(obj), { status: status || 200, headers });
+async function guestbook(req, env, headers) {
+  if (!env.GB) return J({ error: "Guestbook storage is not connected yet." }, 503, headers);
+  if (req.method === "GET") {
+    const list = await env.GB.list({ prefix: "gb:", limit: 100 });
+    const entries = list.keys.filter(k => k.metadata).map(k => k.metadata);
+    return J({ entries }, 200, headers);
+  }
+  if (req.method !== "POST") return J({ error: "method" }, 405, headers);
+  let b; try { b = await req.json(); } catch { return J({ error: "Bad request." }, 400, headers); }
+  if (b.website) return J({ ok: true }, 200, headers);                 // honeypot: silently drop bots
+  if (!(Number(b.elapsed) >= 3000)) return J({ error: "Too fast — take a breath and try again." }, 400, headers);
+  const name = String(b.name || "").replace(/\s+/g, " ").trim().slice(0, 40);
+  const message = String(b.message || "").replace(/\r/g, "").trim().slice(0, 500);
+  if (!name || !message) return J({ error: "Please write your name and a message." }, 400, headers);
+  if (/(https?:\/\/|www\.)/i.test(name + " " + message)) return J({ error: "Links aren't allowed in the guestbook." }, 400, headers);
+  const ip = req.headers.get("CF-Connecting-IP") || "x";
+  const rk = "rl:" + ip;
+  const n = Number(await env.GB.get(rk)) || 0;
+  if (n >= 3) return J({ error: "You've signed a few times already. Try again later!" }, 429, headers);
+  await env.GB.put(rk, String(n + 1), { expirationTtl: 600 });
+  const ts = Date.now();
+  const entry = { name, message, ts };
+  const key = "gb:" + String(9999999999999 - ts).padStart(13, "0") + ":" + Math.random().toString(36).slice(2, 7);
+  await env.GB.put(key, "1", { metadata: entry });
+  return J({ ok: true, entry }, 200, headers);
+}
+
 export default {
   async fetch(req, env) {
     const origin = req.headers.get("Origin") || "";
     const headers = cors(origin, env);
     if (req.method === "OPTIONS") return new Response(null, { headers });
+    const path = new URL(req.url).pathname.replace(/\/+$/, "");
+    if (path === "/guestbook") {
+      const allowedGb = env.ALLOWED_ORIGIN || "https://immoc-hub.github.io";
+      if (origin && origin !== allowedGb && !origin.startsWith("http://localhost")) return J({ error: "forbidden" }, 403, headers);
+      return guestbook(req, env, headers);
+    }
     if (req.method !== "POST") return new Response(JSON.stringify({ error: "POST only" }), { status: 405, headers });
     const allowed = env.ALLOWED_ORIGIN || "https://immoc-hub.github.io";
     if (origin && origin !== allowed && !origin.startsWith("http://localhost")) {
@@ -129,7 +168,7 @@ export default {
     if (!msgs.length) return new Response(JSON.stringify({ error: "empty" }), { status: 400, headers });
     try {
       const raw = await callLLM(env, msgs);
-      const ALLOWED = ["research","projects","path","publications","blog_section","blog","home","github","email"];
+      const ALLOWED = ["research","projects","path","publications","blog_section","blog","home","github","email","guestbook"];
       let action = null;
       const m = raw.match(/\[\[action:([a-z_]+)\]\]/i);
       if (m && ALLOWED.includes(m[1].toLowerCase())) action = m[1].toLowerCase();

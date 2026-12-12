@@ -1,0 +1,61 @@
+---
+layout: default
+title: Guestbook
+---
+<div class="bloghead"><div class="lb mono">GUESTBOOK</div><h2 style="margin-bottom:10px">Leave a note</h2>
+<p style="color:var(--mut)">Say hi, share a thought, or just let me know you stopped by. No sign-in needed.</p></div>
+
+<form class="gb-form" id="gb-form" autocomplete="off">
+  <input id="gb-name" maxlength="40" placeholder="Your name" required>
+  <textarea id="gb-msg" maxlength="500" rows="3" placeholder="Your message (no links, please)" required></textarea>
+  <input id="gb-web" name="website" tabindex="-1" autocomplete="off" class="gb-hp" aria-hidden="true">
+  <div class="gb-row"><span class="mono gb-count" id="gb-count">0 / 500</span><span class="gb-status" id="gb-status"></span><button class="btn b1" type="submit" id="gb-send">Sign the guestbook →</button></div>
+</form>
+
+<div class="gb-list" id="gb-list"><p class="gb-empty mono">Loading notes…</p></div>
+
+<script>
+(function(){
+  const EP = {{ site.karen_endpoint | jsonify }};
+  const URL_ = EP ? EP.replace(/\/+$/,'') + '/guestbook' : '';
+  const t0 = Date.now();
+  const $ = id => document.getElementById(id);
+  const list = $('gb-list'), status = $('gb-status'), msg = $('gb-msg');
+  msg.addEventListener('input', () => $('gb-count').textContent = msg.value.length + ' / 500');
+  function fmtDate(ts){ const d=new Date(ts); return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0'); }
+  function card(e, fresh){
+    const a = document.createElement('div'); a.className = 'gb-item' + (fresh ? ' fresh' : '');
+    const h = document.createElement('div'); h.className = 'gb-head';
+    const n = document.createElement('b'); n.textContent = e.name;
+    const d = document.createElement('span'); d.className = 'mono'; d.textContent = fmtDate(e.ts);
+    h.append(n, d);
+    const p = document.createElement('p'); p.textContent = e.message;
+    a.append(h, p); return a;
+  }
+  function render(entries){
+    list.innerHTML = '';
+    if (!entries.length) { list.innerHTML = '<p class="gb-empty mono">No notes yet. Be the first!</p>'; return; }
+    entries.forEach(e => list.appendChild(card(e)));
+  }
+  async function load(){
+    if (!URL_) { list.innerHTML = '<p class="gb-empty mono">Guestbook is getting ready.</p>'; return; }
+    try { const r = await fetch(URL_); const j = await r.json(); if (!r.ok) throw new Error(j.error); render(j.entries || []); }
+    catch(e){ list.innerHTML = '<p class="gb-empty mono">Couldn’t load notes right now.</p>'; }
+  }
+  $('gb-form').onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = $('gb-send'); btn.disabled = true; status.textContent = 'Sending…'; status.className = 'gb-status';
+    try {
+      const r = await fetch(URL_, { method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ name: $('gb-name').value, message: msg.value, website: $('gb-web').value, elapsed: Date.now() - t0 }) });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error || 'Something went wrong.');
+      if (j.entry) { const empty = list.querySelector('.gb-empty'); if (empty) empty.remove(); list.prepend(card(j.entry, true)); }
+      msg.value = ''; $('gb-count').textContent = '0 / 500';
+      status.textContent = 'Thanks for stopping by ✓'; status.className = 'gb-status ok';
+    } catch(e) { status.textContent = e.message || 'Something went wrong.'; status.className = 'gb-status err'; }
+    btn.disabled = false;
+  };
+  load();
+})();
+</script>

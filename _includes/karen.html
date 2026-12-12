@@ -16,7 +16,7 @@
 <script>
 (function(){
   const EP = {{ site.karen_endpoint | jsonify }};
-  const HOME = {{ '/' | relative_url | jsonify }}, BLOG = {{ '/blog/' | relative_url | jsonify }};
+  const HOME = {{ '/' | relative_url | jsonify }}, BLOG = {{ '/blog/' | relative_url | jsonify }}, GBK = {{ '/guestbook/' | relative_url | jsonify }};
   const EMAIL = 'ksy96782536@gmail.com', GH = 'https://github.com/ImmoC-hub';
   const $=id=>document.getElementById(id), panel=$('k-panel'), log=$('k-log'), form=$('k-form'), inp=$('k-in'), chips=$('k-chips'), fab=$('k-fab');
   const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -39,6 +39,7 @@
     if(['research','projects','path','publications'].includes(a))go(a);
     else if(a==='blog_section')go('blog');
     else if(a==='blog'){if(location.pathname!==BLOG)location.href=BLOG}
+    else if(a==='guestbook'){if(location.pathname!==GBK)location.href=GBK}
     else if(a==='home'){if(!onHome())location.href=HOME;else window.scrollTo({top:0,behavior:'smooth'})}
     else if(a==='github'){const w=window.open(GH,'_blank','noopener');actBtn('Open GitHub ↗',()=>window.open(GH,'_blank','noopener'))}
     else if(a==='email'){copyEmail().then(ok=>{if(!ok){const b=actBtn('Copy '+EMAIL,()=>copyEmail(b))}else{actBtn('Copied ✓ '+EMAIL,()=>{})}})}

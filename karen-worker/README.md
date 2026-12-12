@@ -20,3 +20,8 @@
 
 ## Karen이 아는 내용 수정
 `worker.js`의 `PROFILE` 부분을 고치고 다시 Deploy.
+
+## 방명록 (Guestbook)
+- Worker에 KV 바인딩 `GB`가 연결되어 있어야 함 (Settings → Bindings → KV namespace, 변수 이름 `GB`)
+- 글 삭제: Cloudflare → Storage & databases → Workers KV → `karen-guestbook` → `gb:`로 시작하는 키 삭제
+- 스팸 방지: 숨은 입력칸(봇 차단), 작성 3초 미만 차단, 링크 금지, IP당 10분에 3개
