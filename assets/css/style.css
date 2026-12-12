@@ -125,25 +125,6 @@ button.btn:disabled{opacity:.6;cursor:wait}
 .gb-empty{color:var(--mut);font-size:13px;padding:10px 0}
 .st-link{text-decoration:none;color:inherit;transition:.2s}.st-link:hover{border-color:var(--neon);transform:translateY(-3px)}
 .lablink{color:var(--neon);text-decoration:none;font-weight:600}.lablink:hover{text-decoration:underline}
-/* project folders */
-.pfolders{display:flex;flex-direction:column;gap:12px}
-.pf{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;transition:border-color .2s}
-.pf[open]{border-color:rgba(var(--neon-rgb),.45)}
-.pf summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none}
-.pf summary::-webkit-details-marker{display:none}
-.pf summary:hover .pf-t{color:var(--neon)}
-.pf-ic{color:var(--neon);flex:none}
-.pf-t{font-size:18px;font-weight:700;transition:color .2s}
-.pf-s{color:var(--mut);font-size:12px;flex:1}
-.pf-n{font-size:11px;padding:2px 9px;border-radius:99px;background:rgba(var(--neon-rgb),.1);color:var(--neon)}
-.pf-ch{font-size:22px;color:var(--mut);transition:transform .25s;line-height:1}
-.pf[open] .pf-ch{transform:rotate(90deg);color:var(--neon)}
-.pf-body{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));padding:0 18px 18px}
-.pf[open] .pf-body{animation:pfIn .3s ease}
-@keyframes pfIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.pf-empty{border-style:dashed;background:transparent}
-@media(max-width:600px){.pf-s{display:none}.pf summary{flex-wrap:wrap}.pf-t{flex:1}}
-.pf-wide{grid-column:1/-1}
 /* research: back-to-back flip card */
 .rs-sub{font-size:clamp(14px,1.8vw,17px);color:var(--txt);margin-bottom:34px;letter-spacing:.02em}
 .rs-sub span{color:var(--neon);margin:0 4px}.rs-sub em{font-style:normal;color:var(--mut)}
@@ -171,3 +152,25 @@ button.btn:disabled{opacity:.6;cursor:wait}
 /* purple theme (when "Network for AI" faces front) */
 body{transition:background-color .8s ease}
 body.theme-purple{--neon:#b388ff;--neon-rgb:179,136,255;--bg:#0d0a14;--card:#151020;--line:#271e3a;--txt:#ece6f7;--mut:#968bab}
+/* project folders carousel */
+.pf-car{display:flex;align-items:center;gap:14px}
+.pf-track{flex:1;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 14px;scrollbar-width:none}
+.pf-track::-webkit-scrollbar{display:none}
+.pf-tile{scroll-snap-align:center;flex:0 0 clamp(200px,30%,260px);position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 18px 16px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--txt);cursor:pointer;text-align:left;font-family:inherit;transition:transform .35s cubic-bezier(.3,1.4,.5,1),border-color .25s,box-shadow .25s,opacity .25s;opacity:.6}
+.pf-tile:hover{opacity:.9;transform:translateY(-3px)}
+.pf-tile.on{opacity:1;border-color:var(--neon);box-shadow:0 12px 40px -14px rgba(var(--neon-rgb),.55);transform:translateY(-6px) scale(1.03)}
+.pf-big{width:84px;height:63px;margin-bottom:8px;fill:none;stroke:var(--neon);stroke-width:3;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(var(--neon-rgb),.35))}
+.pf-big .pf-flap{fill:rgba(var(--neon-rgb),.12);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.pf-tile.on .pf-flap{transform:skewX(-10deg) scaleY(.82) translateX(6px)}
+.pf-tile b{font-size:17px}.pf-tile small{color:var(--mut);font-size:11.5px}
+.pf-cnt{position:absolute;top:16px;right:16px;font-size:11px;padding:2px 9px;border-radius:99px;background:rgba(var(--neon-rgb),.12);color:var(--neon)}
+.pf-nav{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid rgba(var(--neon-rgb),.55);background:rgba(var(--neon-rgb),.06);color:var(--neon);font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.25s}
+.pf-nav:hover{background:rgba(var(--neon-rgb),.16);transform:scale(1.08)}
+.pf-panels{margin-top:14px}
+.pf-panel{display:none;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.pf-panel.on{display:grid}
+.pf-panel.from-r{animation:pfR .45s cubic-bezier(.25,1,.4,1)}.pf-panel.from-l{animation:pfL .45s cubic-bezier(.25,1,.4,1)}
+@keyframes pfR{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes pfL{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.pf-wide{grid-column:1/-1}.pf-empty{border-style:dashed;background:transparent}
+@media(max-width:700px){.pf-car{gap:6px}.pf-nav{width:34px;height:34px;font-size:18px}.pf-tile{flex-basis:72%}}
