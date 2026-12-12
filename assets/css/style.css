@@ -190,4 +190,4 @@ html.theme-purple{--neon:#b388ff;--neon-rgb:179,136,255;--bg:#0d0a14;--card:#151
 .motto-lb{font-size:11px;letter-spacing:.3em;color:var(--neon);opacity:.8;margin-bottom:12px}
 .lead .lp{display:inline-block}
 h1 em .x{font-weight:500;margin:0 .06em;opacity:.9}
-@media(max-width:640px){.lead .br-lg{display:none}}
+.lead .ls{display:block;text-wrap:balance;margin-bottom:6px}
