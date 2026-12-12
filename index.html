@@ -6,11 +6,42 @@ layout: default
 <p class="lead">I am a computer science undergraduate at <b>Chungnam National University</b>, Korea, on a combined B.S./M.S. track. I study how data should move <b>between AI agents</b>, and between agents, people, and machines, starting from networked smart factories.</p>
 <div class="btns"><button class="btn b1" type="button" onclick="copyEmail(this)" title="ksy96782536@gmail.com"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg>Copy E-mail</button><a class="btn b2" href="https://github.com/ImmoC-hub" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a class="btn b2" href="https://www.instagram.com/immcnu/" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a><a class="btn b2" href="https://dnlab.cs-cnu.org/research" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 15h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>DNLab</a></div></div>
 
-<section id="research"><div class="lb mono">01 / RESEARCH</div><h2>Research interests</h2>
-<div class="g"><div class="c focus"><div class="n mono">MAIN DOMAIN</div><h3>Networking for AI agents in industrial environments</h3><p>As agents take over more of the work on factory floors, the network becomes part of the intelligence. I focus on agent-to-agent and agent-to-machine data flows first, using smart factories as the motivating case and aiming to generalize to industrial settings broadly.</p><div class="chips mono"><span>Agentic AI</span><span>Industrial Networks</span><span>Smart Factory</span><span>Physical AI</span></div></div>
-<div class="c"><div class="n mono">#01</div><h3>Agents under network conditions</h3><p>Measuring how latency, loss, and bandwidth shape the performance of AI agents deployed in factories.</p></div>
-<div class="c"><div class="n mono">#02</div><h3>MCP agents for network analysis</h3><p>Tools that let LLM agents read and reason over traffic traces and device logs directly.</p></div>
-<div class="c"><div class="n mono">#03</div><h3>Edge &amp; IoT</h3><p>Hands-on work from socket programming to MQTT to Raspberry Pi IoT, to understand connectivity at the edge.</p></div></div></section>
+<section id="research"><div class="lb mono">01 / RESEARCH</div><h2 style="margin-bottom:10px">Research interests</h2>
+<p class="rs-sub mono">Network <span>×</span> Agent AI <em>for industrial environments</em></p>
+<div class="rs-wrap">
+  <div class="rs-stack" id="rs-stack">
+    <article class="rs-card rs-green is-front" data-name="AI for Network">
+      <div class="rs-tag mono">AI FOR NETWORK</div>
+      <h3>AI agents that run the network</h3>
+      <p>Using LLM-based agents to observe, diagnose and operate industrial networks, so the network can look after itself.</p>
+      <div class="rs-ex"><span class="mono">EXAMPLE</span><b>Autonomous network-operations agent</b><p>Detects a fault on the factory network, traces the root cause through traffic and device logs, and proposes a fix.</p></div>
+      <div class="chips mono"><span>LLM Agents</span><span>MCP</span><span>Network Ops</span></div>
+    </article>
+    <article class="rs-card rs-purple is-back" data-name="Network for AI">
+      <div class="rs-tag mono">NETWORK FOR AI</div>
+      <h3>Networks built for AI agents</h3>
+      <p>As agents take over factory floors, the network has to carry agent-to-agent and agent-to-machine traffic reliably and on time.</p>
+      <div class="rs-ex"><span class="mono">EXAMPLE</span><b>Agent-to-agent communication design</b><p>How factory agents and machines should connect, and which data flows get priority when the network is busy.</p></div>
+      <div class="chips mono"><span>Agent Traffic</span><span>Industrial Networks</span><span>Smart Factory</span></div>
+    </article>
+  </div>
+  <button class="rs-flip mono" id="rs-flip" type="button" aria-label="Show the other research direction"><span class="rs-ic">↻</span><span id="rs-next">Network for AI</span></button>
+</div>
+<script>
+(function(){
+  const st=document.getElementById('rs-stack'), btn=document.getElementById('rs-flip'), nx=document.getElementById('rs-next');
+  const cards=[...st.querySelectorAll('.rs-card')]; let busy=false;
+  function fit(){let h=0;cards.forEach(c=>{h=Math.max(h,c.scrollHeight)});st.style.height=(h+28)+'px'}
+  window.addEventListener('resize',fit); window.addEventListener('load',fit); fit();
+  btn.onclick=()=>{ if(busy)return; busy=true;
+    const f=st.querySelector('.is-front'), b=st.querySelector('.is-back');
+    f.classList.add('whirl-out'); b.classList.add('whirl-in'); btn.classList.add('spin');
+    setTimeout(()=>{f.classList.replace('is-front','is-back'); b.classList.replace('is-back','is-front');},350);
+    setTimeout(()=>{f.classList.remove('whirl-out'); b.classList.remove('whirl-in'); btn.classList.remove('spin'); nx.textContent=f.dataset.name; busy=false;},750);
+  };
+})();
+</script>
+</section>
 
 <section id="projects"><div class="lb mono">02 / PROJECTS</div><h2>Selected projects</h2>
 <div class="g"><div class="c"><div class="n mono">IDEA → RESEARCH</div><h3>Campus Wi-Fi Map</h3><p>A crowdsourced, time-of-day map of Wi-Fi and cellular quality across campus, with an agent that moves users to the best access point.</p><div class="chips mono"><span>Web</span><span>Network QoS</span><span>LLM Agent</span></div></div>
