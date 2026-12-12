@@ -86,7 +86,7 @@ article.post h1{font-size:clamp(32px,5vw,48px);margin:10px 0 30px}
 .k-fab{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:99px;border:1px solid rgba(var(--neon-rgb),.5);background:rgba(17,23,15,.92);backdrop-filter:blur(8px);color:var(--txt);font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 0 28px rgba(var(--neon-rgb),.25);transition:.2s}
 .k-fab:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(var(--neon-rgb),.45)}
 .k-fab.on .k-label{display:none}.k-fab.on{padding:8px}
-.k-panel{position:absolute;right:0;bottom:62px;width:min(370px,calc(100vw - 32px));height:min(520px,calc(100vh - 120px));display:flex;flex-direction:column;background:#0e130c;border:1px solid rgba(var(--neon-rgb),.35);border-radius:18px;box-shadow:0 20px 60px -10px rgba(0,0,0,.7),0 0 40px rgba(var(--neon-rgb),.12);overflow:hidden}
+.k-panel{position:absolute;right:0;bottom:62px;width:min(370px,calc(100vw - 32px));height:min(520px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--bg);border:1px solid rgba(var(--neon-rgb),.35);border-radius:18px;box-shadow:0 20px 60px -10px rgba(0,0,0,.7),0 0 40px rgba(var(--neon-rgb),.12);overflow:hidden}
 .k-panel[hidden]{display:none}
 .k-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(var(--neon-rgb),.10),transparent 70%)}
 .k-head b{display:block;font-size:15px}.k-head small{color:var(--mut);font-size:11px}
@@ -111,7 +111,7 @@ article.post h1{font-size:clamp(32px,5vw,48px);margin:10px 0 30px}
 .k-dot{position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--neon);border:2px solid #0b0f0a;box-shadow:0 0 6px var(--neon)}
 /* guestbook */
 .gb-form{display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid rgba(var(--neon-rgb),.35);border-radius:16px;background:linear-gradient(160deg,rgba(var(--neon-rgb),.07),transparent 55%),var(--card);margin-bottom:26px}
-.gb-form input,.gb-form textarea{background:#0b0f0a;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--txt);font-family:inherit;font-size:15px;outline:none;resize:vertical}
+.gb-form input,.gb-form textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--txt);font-family:inherit;font-size:15px;outline:none;resize:vertical}
 .gb-form input:focus,.gb-form textarea:focus{border-color:var(--neon)}
 .gb-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .gb-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.gb-count{color:var(--mut);font-size:12px}
