@@ -1,0 +1,9 @@
+---
+layout: default
+title: Blog
+---
+<div class="bloghead"><div class="lb mono">BLOG</div><h2 style="margin-bottom:10px">Notes &amp; small things</h2>
+<p style="color:var(--mut)">Things I tried, built, read, and learned along the way.</p></div>
+<div class="posts">
+{% for post in site.posts %}<a class="post-item" href="{{ post.url | relative_url }}"><div class="pd mono">{{ post.date | date: "%Y.%m.%d" }}</div><div><h3>{{ post.title }}</h3><p>{{ post.summary | default: post.excerpt | strip_html | truncate: 160 }}</p>{% if post.tags.size > 0 %}<div class="tags mono">{% for t in post.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}</div></a>{% endfor %}
+</div>

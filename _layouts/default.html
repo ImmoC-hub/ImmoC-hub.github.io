@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% seo %}
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f0a'/><circle cx='16' cy='16' r='6' fill='%23b6ff3b'/></svg>">
+</head>
+<body>
+<nav class="top"><div class="w">
+<a class="brand" href="{{ '/' | relative_url }}">IM<i>.</i>SEUNGHYUN</a>
+<div class="links">
+<a class="hide-sm" href="{{ '/#research' | relative_url }}">research</a>
+<a class="hide-sm" href="{{ '/#projects' | relative_url }}">projects</a>
+<a href="{{ '/#publications' | relative_url }}">publications</a>
+<a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog' %} class="on"{% endif %}>blog</a>
+<a href="{{ '/#contact' | relative_url }}">contact</a>
+</div></div></nav>
+<div class="w">
+{{ content }}
+<footer class="mono">© {{ 'now' | date: "%Y" }} Seunghyun Im · built with neon &amp; curiosity</footer>
+</div>
+</body>
+</html>

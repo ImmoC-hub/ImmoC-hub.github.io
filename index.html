@@ -1,0 +1,49 @@
+---
+layout: default
+---
+<div class="hero"><span class="tag mono"><span class="dot"></span>Chungnam National Univ. · Agent AI × Networking</span>
+<h1>Seunghyun Im<br><em>Networks for AI.</em></h1>
+<p class="lead">I am a computer science undergraduate at <b>Chungnam National University</b>, Korea, on a combined B.S./M.S. track. I study how data should move <b>between AI agents</b>, and between agents, people, and machines, starting from networked smart factories.</p>
+<div class="btns"><a class="btn b1" href="mailto:ksy96782536@gmail.com" target="_blank">Get in touch →</a><a class="btn b2" href="https://github.com/ImmoC-hub" target="_blank">GitHub</a></div></div>
+
+<section id="research"><div class="lb mono">01 / RESEARCH</div><h2>Research interests</h2>
+<div class="g"><div class="c focus"><div class="n mono">MAIN DOMAIN</div><h3>Networking for AI agents in industrial environments</h3><p>As agents take over more of the work on factory floors, the network becomes part of the intelligence. I focus on agent-to-agent and agent-to-machine data flows first, using smart factories as the motivating case and aiming to generalize to industrial settings broadly.</p><div class="chips mono"><span>Agentic AI</span><span>Industrial Networks</span><span>Smart Factory</span><span>Physical AI</span></div></div>
+<div class="c"><div class="n mono">#01</div><h3>Agents under network conditions</h3><p>Measuring how latency, loss, and bandwidth shape the performance of AI agents deployed in factories.</p></div>
+<div class="c"><div class="n mono">#02</div><h3>MCP agents for network analysis</h3><p>Tools that let LLM agents read and reason over traffic traces and device logs directly.</p></div>
+<div class="c"><div class="n mono">#03</div><h3>Edge &amp; IoT</h3><p>Hands-on work from socket programming to MQTT to Raspberry Pi IoT, to understand connectivity at the edge.</p></div></div></section>
+
+<section id="projects"><div class="lb mono">02 / PROJECTS</div><h2>Selected projects</h2>
+<div class="g"><div class="c"><div class="n mono">IDEA → RESEARCH</div><h3>Campus Wi-Fi Map</h3><p>A crowdsourced, time-of-day map of Wi-Fi and cellular quality across campus, with an agent that moves users to the best access point.</p><div class="chips mono"><span>Web</span><span>Network QoS</span><span>LLM Agent</span></div></div>
+<div class="c"><div class="n mono">VICE PRESIDENT · AGENT AI CLUB</div><h3>AI Competition Website</h3><p>Built the website for the CNU Agent AI Club's AI competition.</p><div class="chips mono"><span>Frontend</span><span>Event</span></div></div>
+<div class="c"><div class="n mono">TOOL</div><h3>Karen</h3><p>A personal automation agent that tracks new assignments, lectures, and materials on the university's learning management system.</p><div class="chips mono"><span>Automation</span><span>MCP</span></div></div>
+<div class="c"><div class="n mono">LEAD</div><h3>Winter Coding Group 2026</h3><p>Leading a department-funded student coding group through the winter break.</p><div class="chips mono"><span>Team</span><span>Study</span></div></div></div></section>
+
+<section id="path"><div class="lb mono">03 / PATH</div><h2>Where I've been, where I'm going</h2>
+<div class="pg">
+<div class="pc done"><div class="ph mono"><span class="pill on">✓ DONE</span>So far</div><div class="tl">
+<div class="ti"><div class="d mono">BEFORE</div><h4>Biology → Computer Science</h4><p>Switched majors to work on systems I can reason about from first principles.</p></div>
+<div class="ti"><div class="d mono">2025 —</div><h4>Chungnam National University</h4><p>Vice President, Agent AI Club</p></div>
+<div class="ti"><div class="d mono">2026</div><h4>Joined Prof. Youngseok Lee's lab</h4><p>Admitted to the combined B.S./M.S. program, Network &amp; Security</p></div>
+<div class="ti now"><div class="d mono">2026.12 · NOW</div><h4>You are here</h4><p>Domain set to networking for industrial AI; building foundations</p></div></div></div>
+<div class="pc next"><div class="ph mono"><span class="pill">→ NEXT</span>Ahead</div><div class="tl">
+<div class="ti"><div class="d mono">2027</div><h4>Research question · first paper</h4><p>Targeting a workshop co-located with a networking conference</p></div>
+<div class="ti"><div class="d mono">2028.08</div><h4>B.S. in Computer Science</h4></div>
+<div class="ti"><div class="d mono">2028.09 — 2030.02</div><h4>M.S., Network &amp; Security</h4><p>Goal: a full paper at a major networking venue (e.g., IMC, CoNEXT)</p></div>
+<div class="ti"><div class="d mono">BEYOND</div><h4>Ph.D. → research &amp; entrepreneurship</h4></div></div></div></div>
+<div class="stats" style="margin-top:22px"><div class="st"><b>B.S./M.S.</b><span>Combined track</span></div><div class="st"><b>DNLab</b><span>Prof. Youngseok Lee</span></div><div class="st"><b>VP</b><span>Agent AI Club</span></div><div class="st"><b>N2</b><span>JLPT (Japanese)</span></div></div>
+<div class="c" style="margin-top:14px"><div class="n mono">MOTTO</div><h3>“Standing on the shoulders of giants.”</h3><p>I try to learn from where great mentors and colleagues stand, so I can see further.</p></div></section>
+
+
+<section id="publications"><div class="lb mono">04 / PUBLICATIONS</div><h2>Publications</h2>
+<div class="pubs">
+{% if site.data.publications and site.data.publications.size > 0 %}{% for p in site.data.publications %}<div class="pub"><div class="py mono">{{ p.year }}</div><div><h4>{{ p.title }}</h4><p>{{ p.authors }}</p><p class="venue mono">{{ p.venue }}</p><div class="links mono">{% if p.pdf %}<a href="{{ p.pdf }}" target="_blank">PDF</a>{% endif %}{% if p.code %}<a href="{{ p.code }}" target="_blank">Code</a>{% endif %}{% if p.slides %}<a href="{{ p.slides }}" target="_blank">Slides</a>{% endif %}</div></div></div>{% endfor %}
+{% else %}<div class="pub empty"><div class="py mono">—</div><div><h4>Nothing published yet. The first paper is on its way.</h4><p>First workshop submission planned for 2027. Papers will be listed here as they come out.</p></div></div>{% endif %}
+</div></section>
+
+
+<section id="blog"><div class="lb mono">05 / BLOG</div><h2>Notes &amp; small things</h2>
+<div class="posts" style="padding-bottom:0">{% for post in site.posts limit:3 %}<a class="post-item" href="{{ post.url | relative_url }}"><div class="pd mono">{{ post.date | date: "%Y.%m.%d" }}</div><div><h3>{{ post.title }}</h3><p>{{ post.summary | default: post.excerpt | strip_html | truncate: 140 }}</p></div></a>{% endfor %}</div>
+<a class="btn b2" style="display:inline-block;margin-top:20px" href="{{ '/blog/' | relative_url }}">All posts →</a></section>
+
+<section id="contact" class="ct"><div class="lb mono">06 / CONTACT</div><h2>Let's talk</h2><p>I'm always happy to discuss research, collaboration, or graduate opportunities.</p>
+<div class="btns" style="justify-content:center"><a class="btn b1" href="mailto:ksy96782536@gmail.com" target="_blank">ksy96782536@gmail.com</a><a class="btn b2" href="https://github.com/ImmoC-hub" target="_blank">github.com/ImmoC-hub</a></div></section>

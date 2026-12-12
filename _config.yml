@@ -1,0 +1,15 @@
+title: Seunghyun Im
+description: Computer science student at Chungnam National University working on networks for AI agents.
+author: Seunghyun Im
+email: ksy96782536@gmail.com
+github: ImmoC-hub
+url: "https://immoc-hub.github.io"
+baseurl: ""
+permalink: /blog/:year/:month/:day/:title/
+markdown: kramdown
+excerpt_separator: "<!--more-->"
+timezone: Asia/Seoul
+plugins:
+  - jekyll-seo-tag
+exclude:
+  - README.md
