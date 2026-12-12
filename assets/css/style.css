@@ -107,5 +107,5 @@ article.post h1{font-size:clamp(32px,5vw,48px);margin:10px 0 30px}
 .k-av{position:relative;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#1a2414,#070a06 70%);border:1.5px solid var(--neon);color:var(--neon);box-shadow:0 0 14px rgba(182,255,59,.45),inset 0 0 10px rgba(182,255,59,.18);flex:none}
 .k-ico{display:grid;place-items:center;filter:drop-shadow(0 0 4px rgba(182,255,59,.8))}
 .k-cur{animation:kblink 1.05s steps(1) infinite}
-@keyframes kblink{50%{opacity:0}}
+@keyframes kblink{0%,55%{opacity:1}56%,100%{opacity:0}}
 .k-dot{position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--neon);border:2px solid #0b0f0a;box-shadow:0 0 6px var(--neon)}
