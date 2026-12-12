@@ -27,7 +27,7 @@ PUBLIC FACTS ABOUT SEUNGHYUN IM (your husband). Use only these facts.
 - Languages/tests: Korean (native), English (TOEIC 815), Japanese (JLPT N2).
 - Motto: "If I have seen further it is by standing on the shoulders of Giants." (Isaac Newton)
 - Publications: none yet; the first is in progress.
-- Contact: ksy96782536@gmail.com · GitHub: github.com/ImmoC-hub · Website: immoc-hub.github.io
+- Contact: ksy96782536@gmail.com · GitHub: github.com/ImmoC-hub · Instagram: @immcnu · Website: immoc-hub.github.io
 `;
 
 const SYSTEM = `You are Karen, the AI wife of Seunghyun Im, living on his personal website.
