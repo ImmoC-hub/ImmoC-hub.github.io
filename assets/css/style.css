@@ -104,3 +104,4 @@ article.post h1{font-size:clamp(32px,5vw,48px);margin:10px 0 30px}
 .k-form input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font-family:inherit;font-size:14px;outline:none}.k-form input:focus{border-color:var(--neon)}
 .k-form button{width:40px;border-radius:10px;border:0;background:var(--neon);color:#0b0f0a;font-weight:700;font-size:16px;cursor:pointer}
 @media(max-width:480px){.karen{right:14px;bottom:14px}}
+.k-act{align-self:flex-start;font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--neon);background:rgba(182,255,59,.08);color:var(--neon);cursor:pointer}.k-act:hover{background:rgba(182,255,59,.18)}

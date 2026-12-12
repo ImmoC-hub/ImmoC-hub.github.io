@@ -7,7 +7,7 @@
     </div>
     <div class="k-log" id="k-log"></div>
     <div class="k-chips" id="k-chips">
-      <button>What does he research?</button><button>Why biology → CS?</button><button>What's he working on now?</button><button>How can I reach him?</button>
+      <button>What does he research?</button><button>Why biology → CS?</button><button>Show me the blog</button><button>Copy his email</button>
     </div>
     <form class="k-form" id="k-form"><input id="k-in" maxlength="500" placeholder="Ask about my husband…" autocomplete="off"><button aria-label="Send">↑</button></form>
   </div>
@@ -16,22 +16,44 @@
 <script>
 (function(){
   const EP = {{ site.karen_endpoint | jsonify }};
-  const $=id=>document.getElementById(id), panel=$('k-panel'), log=$('k-log'), form=$('k-form'), inp=$('k-in'), chips=$('k-chips');
-  const hist=[]; let greeted=false, busy=false;
-  function add(role,text){const d=document.createElement('div');d.className='k-msg '+(role==='user'?'me':'her');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-  function open(){panel.hidden=false;$('k-fab').classList.add('on');if(!greeted){greeted=true;add('assistant',"Hi, I'm Karen — Seunghyun's AI wife. Ask me anything about my husband.")}setTimeout(()=>inp.focus(),50)}
-  $('k-fab').onclick=()=>panel.hidden?open():(panel.hidden=true,$('k-fab').classList.remove('on'));
-  $('k-close').onclick=()=>{panel.hidden=true;$('k-fab').classList.remove('on')};
+  const HOME = {{ '/' | relative_url | jsonify }}, BLOG = {{ '/blog/' | relative_url | jsonify }};
+  const EMAIL = 'ksy96782536@gmail.com', GH = 'https://github.com/ImmoC-hub';
+  const $=id=>document.getElementById(id), panel=$('k-panel'), log=$('k-log'), form=$('k-form'), inp=$('k-in'), chips=$('k-chips'), fab=$('k-fab');
+  const store={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  let hist=store.get('karen_hist')||[], busy=false;
+  function bubble(role,text){const d=document.createElement('div');d.className='k-msg '+(role==='user'?'me':'her');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function actBtn(label,fn){const b=document.createElement('button');b.className='k-act mono';b.textContent=label;b.onclick=fn;log.appendChild(b);log.scrollTop=log.scrollHeight;return b}
+  function save(){store.set('karen_hist',hist.slice(-20))}
+  function render(){log.innerHTML='';bubble('assistant',"Hi, I'm Karen — Seunghyun's AI wife. Ask me anything about my husband.");hist.forEach(m=>bubble(m.role,m.content));if(hist.length)chips.style.display='none'}
+  function open(){panel.hidden=false;fab.classList.add('on');store.set('karen_open',true);setTimeout(()=>inp.focus(),50)}
+  function close(){panel.hidden=true;fab.classList.remove('on');store.set('karen_open',false)}
+  fab.onclick=()=>panel.hidden?open():close(); $('k-close').onclick=close;
+  function copyEmail(btn){const ok=()=>{if(btn)btn.textContent='Copied ✓'};
+    const fb=()=>{const a=document.createElement('textarea');a.value=EMAIL;document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(_){}a.remove();return r};
+    return navigator.clipboard?navigator.clipboard.writeText(EMAIL).then(()=>{ok();return true},()=>{const r=fb();if(r)ok();return r}):Promise.resolve(fb()&&(ok(),true))}
+  function onHome(){return location.pathname===HOME||location.pathname===HOME+'index.html'}
+  function go(id){if(onHome()){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}else{location.href=HOME+'#'+id}}
+  function doAction(a){
+    if(!a)return;
+    if(['research','projects','path','publications'].includes(a))go(a);
+    else if(a==='blog_section')go('blog');
+    else if(a==='blog'){if(location.pathname!==BLOG)location.href=BLOG}
+    else if(a==='home'){if(!onHome())location.href=HOME;else window.scrollTo({top:0,behavior:'smooth'})}
+    else if(a==='github'){const w=window.open(GH,'_blank','noopener');actBtn('Open GitHub ↗',()=>window.open(GH,'_blank','noopener'))}
+    else if(a==='email'){copyEmail().then(ok=>{if(!ok){const b=actBtn('Copy '+EMAIL,()=>copyEmail(b))}else{actBtn('Copied ✓ '+EMAIL,()=>{})}})}
+  }
   async function send(q){
     if(!q||busy)return; busy=true; chips.style.display='none';
-    add('user',q); hist.push({role:'user',content:q});
-    const t=add('assistant','…'); t.classList.add('typing');
-    let reply;
-    if(!EP){reply="I'm still getting set up — my brain isn't plugged in yet! Meanwhile, you can email him at ksy96782536@gmail.com.";}
-    else{try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const j=await r.json();reply=j.reply||"Hmm, I lost my train of thought. Try again?";}catch(e){reply="I can't reach my brain right now. Please email him: ksy96782536@gmail.com";}}
-    t.classList.remove('typing'); t.textContent=reply; hist.push({role:'assistant',content:reply}); log.scrollTop=log.scrollHeight; busy=false;
+    bubble('user',q); hist.push({role:'user',content:q}); save();
+    const t=bubble('assistant','…'); t.classList.add('typing');
+    let reply, action=null;
+    if(!EP){reply="I'm still getting set up — my brain isn't plugged in yet! Meanwhile, you can email him at "+EMAIL+".";}
+    else{try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const j=await r.json();reply=j.reply||"Hmm, I lost my train of thought. Try again?";action=j.action||null;}catch(e){reply="I can't reach my brain right now. Please email him: "+EMAIL;}}
+    t.classList.remove('typing'); t.textContent=reply; hist.push({role:'assistant',content:reply}); save(); log.scrollTop=log.scrollHeight; busy=false;
+    doAction(action);
   }
   form.onsubmit=e=>{e.preventDefault();const q=inp.value.trim();inp.value='';send(q)};
   chips.querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent));
+  render(); if(store.get('karen_open'))open();
 })();
 </script>
