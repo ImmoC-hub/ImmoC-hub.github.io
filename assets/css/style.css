@@ -153,3 +153,21 @@ button.btn:disabled{opacity:.6;cursor:wait}
 @keyframes whirlOut{0%{transform:translate(0,0) rotate(-1.2deg)}45%{transform:translate(-14%,6%) rotate(-14deg) rotateY(70deg) scale(.92)}100%{transform:translate(26px,24px) rotate(3.5deg) scale(.97);filter:brightness(.55) saturate(.8)}}
 @keyframes whirlIn{0%{transform:translate(26px,24px) rotate(3.5deg) scale(.97);filter:brightness(.55)}45%{transform:translate(16%,-4%) rotate(12deg) rotateY(-70deg) scale(1.02);filter:brightness(.9)}100%{transform:translate(0,0) rotate(-1.2deg);filter:none}}
 @media(max-width:700px){.rs-wrap{flex-direction:column;align-items:stretch}.rs-flip{flex-direction:row;justify-content:center}.rs-card{inset:0 16px 20px 0;padding:22px}.rs-card.is-back{transform:translate(14px,16px) rotate(3deg) scale(.97)}}
+/* project folders */
+.pfolders{display:flex;flex-direction:column;gap:12px}
+.pf{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;transition:border-color .2s}
+.pf[open]{border-color:rgba(182,255,59,.45)}
+.pf summary{list-style:none;display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;user-select:none}
+.pf summary::-webkit-details-marker{display:none}
+.pf summary:hover .pf-t{color:var(--neon)}
+.pf-ic{color:var(--neon);flex:none}
+.pf-t{font-size:18px;font-weight:700;transition:color .2s}
+.pf-s{color:var(--mut);font-size:12px;flex:1}
+.pf-n{font-size:11px;padding:2px 9px;border-radius:99px;background:rgba(182,255,59,.1);color:var(--neon)}
+.pf-ch{font-size:22px;color:var(--mut);transition:transform .25s;line-height:1}
+.pf[open] .pf-ch{transform:rotate(90deg);color:var(--neon)}
+.pf-body{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));padding:0 18px 18px}
+.pf[open] .pf-body{animation:pfIn .3s ease}
+@keyframes pfIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.pf-empty{border-style:dashed;background:transparent}
+@media(max-width:600px){.pf-s{display:none}.pf summary{flex-wrap:wrap}.pf-t{flex:1}}
