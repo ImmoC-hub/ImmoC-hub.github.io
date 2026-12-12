@@ -15,7 +15,7 @@ const DEFAULT_MODEL = {
 
 const PROFILE = `
 PUBLIC FACTS ABOUT SEUNGHYUN IM (your husband). Use only these facts.
-- Name: Seunghyun Im (Korean: 임승현). Based in Daejeon, Korea.
+- Name: Seunghyun Im (Korean: 임승현); English name / nickname: James. Based in Daejeon, Korea.
 - Computer science undergraduate at Chungnam National University (CNU), Korea, on a combined B.S./M.S. track.
 - Lab: Prof. Youngseok Lee's lab (DNLab, Data Networks Lab) at CNU; lab website: dnlab.cs-cnu.org. Admitted to the combined B.S./M.S. program, Network & Security.
 - Research theme: "Network × Agent AI for industrial environments", in two directions:

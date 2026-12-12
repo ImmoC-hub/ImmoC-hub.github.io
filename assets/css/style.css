@@ -191,3 +191,4 @@ html.theme-purple{--neon:#b388ff;--neon-rgb:179,136,255;--bg:#0d0a14;--card:#151
 .lead .lp{display:inline-block}
 h1 em .x{font-weight:500;margin:0 .06em;opacity:.9}
 .lead .ls{display:block;text-wrap:balance;margin-bottom:6px}
+.nick{font-family:'Space Grotesk',Pretendard;font-size:clamp(18px,2.4vw,24px);font-weight:500;letter-spacing:.55em;text-transform:none;color:var(--neon);margin:26px 0 -14px;opacity:.9}
