@@ -1,0 +1,37 @@
+<div id="karen" class="karen">
+  <div class="k-panel" id="k-panel" role="dialog" aria-label="Chat with Karen" hidden>
+    <div class="k-head">
+      <div class="k-av">K<span></span></div>
+      <div><b>Karen</b><small class="mono">Seunghyun's AI wife · online</small></div>
+      <button class="k-x" id="k-close" aria-label="Close">×</button>
+    </div>
+    <div class="k-log" id="k-log"></div>
+    <div class="k-chips" id="k-chips">
+      <button>What does he research?</button><button>Why biology → CS?</button><button>What's he working on now?</button><button>How can I reach him?</button>
+    </div>
+    <form class="k-form" id="k-form"><input id="k-in" maxlength="500" placeholder="Ask about my husband…" autocomplete="off"><button aria-label="Send">↑</button></form>
+  </div>
+  <button class="k-fab" id="k-fab" aria-label="Chat with Karen"><span class="k-av">K<span></span></span><span class="k-label">Ask Karen</span></button>
+</div>
+<script>
+(function(){
+  const EP = {{ site.karen_endpoint | jsonify }};
+  const $=id=>document.getElementById(id), panel=$('k-panel'), log=$('k-log'), form=$('k-form'), inp=$('k-in'), chips=$('k-chips');
+  const hist=[]; let greeted=false, busy=false;
+  function add(role,text){const d=document.createElement('div');d.className='k-msg '+(role==='user'?'me':'her');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+  function open(){panel.hidden=false;$('k-fab').classList.add('on');if(!greeted){greeted=true;add('assistant',"Hi, I'm Karen — Seunghyun's AI wife. Ask me anything about my husband.")}setTimeout(()=>inp.focus(),50)}
+  $('k-fab').onclick=()=>panel.hidden?open():(panel.hidden=true,$('k-fab').classList.remove('on'));
+  $('k-close').onclick=()=>{panel.hidden=true;$('k-fab').classList.remove('on')};
+  async function send(q){
+    if(!q||busy)return; busy=true; chips.style.display='none';
+    add('user',q); hist.push({role:'user',content:q});
+    const t=add('assistant','…'); t.classList.add('typing');
+    let reply;
+    if(!EP){reply="I'm still getting set up — my brain isn't plugged in yet! Meanwhile, you can email him at ksy96782536@gmail.com.";}
+    else{try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const j=await r.json();reply=j.reply||"Hmm, I lost my train of thought. Try again?";}catch(e){reply="I can't reach my brain right now. Please email him: ksy96782536@gmail.com";}}
+    t.classList.remove('typing'); t.textContent=reply; hist.push({role:'assistant',content:reply}); log.scrollTop=log.scrollHeight; busy=false;
+  }
+  form.onsubmit=e=>{e.preventDefault();const q=inp.value.trim();inp.value='';send(q)};
+  chips.querySelectorAll('button').forEach(b=>b.onclick=()=>send(b.textContent));
+})();
+</script>
