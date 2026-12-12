@@ -86,8 +86,6 @@ article.post h1{font-size:clamp(32px,5vw,48px);margin:10px 0 30px}
 .k-fab{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:99px;border:1px solid rgba(182,255,59,.5);background:rgba(17,23,15,.92);backdrop-filter:blur(8px);color:var(--txt);font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 0 28px rgba(182,255,59,.25);transition:.2s}
 .k-fab:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(182,255,59,.45)}
 .k-fab.on .k-label{display:none}.k-fab.on{padding:8px}
-.k-av{position:relative;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0b0f0a;border:2px solid var(--neon);color:var(--neon);font-family:'Space Grotesk';font-weight:700;font-size:16px;box-shadow:0 0 12px rgba(182,255,59,.5) inset;flex:none}
-.k-av span{position:absolute;right:-1px;bottom:-1px;width:10px;height:10px;border-radius:50%;background:var(--neon);border:2px solid #0b0f0a;animation:p 1.6s infinite}
 .k-panel{position:absolute;right:0;bottom:62px;width:min(370px,calc(100vw - 32px));height:min(520px,calc(100vh - 120px));display:flex;flex-direction:column;background:#0e130c;border:1px solid rgba(182,255,59,.35);border-radius:18px;box-shadow:0 20px 60px -10px rgba(0,0,0,.7),0 0 40px rgba(182,255,59,.12);overflow:hidden}
 .k-panel[hidden]{display:none}
 .k-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(182,255,59,.10),transparent 70%)}
@@ -106,3 +104,8 @@ article.post h1{font-size:clamp(32px,5vw,48px);margin:10px 0 30px}
 @media(max-width:480px){.karen{right:14px;bottom:14px}}
 .k-act{align-self:flex-start;font-size:12px;padding:6px 12px;border-radius:99px;border:1px solid var(--neon);background:rgba(182,255,59,.08);color:var(--neon);cursor:pointer}.k-act:hover{background:rgba(182,255,59,.18)}
 .k-msg.her strong{color:var(--neon);font-weight:700}
+.k-av{position:relative;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#1a2414,#070a06 70%);border:1.5px solid var(--neon);color:var(--neon);box-shadow:0 0 14px rgba(182,255,59,.45),inset 0 0 10px rgba(182,255,59,.18);flex:none}
+.k-ico{display:grid;place-items:center;filter:drop-shadow(0 0 4px rgba(182,255,59,.8))}
+.k-cur{animation:kblink 1.05s steps(1) infinite}
+@keyframes kblink{50%{opacity:0}}
+.k-dot{position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--neon);border:2px solid #0b0f0a;box-shadow:0 0 6px var(--neon)}
