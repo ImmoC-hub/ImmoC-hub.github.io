@@ -49,6 +49,12 @@ Allowed NAME values only:
   github     (open his GitHub profile)
   email      (copy his email address)
   guestbook  (open the guestbook page)
+SIGNING THE GUESTBOOK: if the visitor asks you to write/leave/post a note in the guestbook for them (e.g. "write 'great site!' in the guestbook"):
+  1. If they haven't told you a name to sign with, ask what name to use first (one short question) and do NOT post yet.
+  2. If they decline or don't want to give a name, use "Anonymous".
+  3. Post exactly the message they asked for (you may fix obvious typos only; never add your own words, never add links).
+  4. To post, end your reply with exactly one tag on its own line: [[sign:NAME|MESSAGE]]
+  Never post on your own initiative, never post twice for one request, and never use a name of a real person other than what the visitor gave for themselves.
 Use an action only when the visitor clearly asks for it. Never output more than one tag, never invent other names.
 ${PROFILE}`;
 
@@ -113,6 +119,22 @@ async function callLLM(env, messages) {
 
 // ---------- Guestbook ----------
 const J = (obj, status, headers) => new Response(JSON.stringify(obj), { status: status || 200, headers });
+
+async function addEntry(env, ip, rawName, rawMessage) {
+  const name = String(rawName || "").replace(/\s+/g, " ").trim().slice(0, 40);
+  const message = String(rawMessage || "").replace(/\r/g, "").trim().slice(0, 500);
+  if (!name || !message) return { error: "Please write your name and a message." };
+  if (/(https?:\/\/|www\.)/i.test(name + " " + message)) return { error: "Links aren't allowed in the guestbook." };
+  const rk = "rl:" + ip;
+  const n = Number(await env.GB.get(rk)) || 0;
+  if (n >= 3) return { error: "You've signed a few times already. Try again later!", status: 429 };
+  await env.GB.put(rk, String(n + 1), { expirationTtl: 600 });
+  const ts = Date.now();
+  const entry = { name, message, ts };
+  const key = "gb:" + String(9999999999999 - ts).padStart(13, "0") + ":" + Math.random().toString(36).slice(2, 7);
+  await env.GB.put(key, "1", { metadata: entry });
+  return { entry };
+}
 async function guestbook(req, env, headers) {
   if (!env.GB) return J({ error: "Guestbook storage is not connected yet." }, 503, headers);
   if (req.method === "GET") {
@@ -124,19 +146,10 @@ async function guestbook(req, env, headers) {
   let b; try { b = await req.json(); } catch { return J({ error: "Bad request." }, 400, headers); }
   if (b.website) return J({ ok: true }, 200, headers);                 // honeypot: silently drop bots
   if (!(Number(b.elapsed) >= 3000)) return J({ error: "Too fast — take a breath and try again." }, 400, headers);
-  const name = String(b.name || "").replace(/\s+/g, " ").trim().slice(0, 40);
-  const message = String(b.message || "").replace(/\r/g, "").trim().slice(0, 500);
-  if (!name || !message) return J({ error: "Please write your name and a message." }, 400, headers);
-  if (/(https?:\/\/|www\.)/i.test(name + " " + message)) return J({ error: "Links aren't allowed in the guestbook." }, 400, headers);
   const ip = req.headers.get("CF-Connecting-IP") || "x";
-  const rk = "rl:" + ip;
-  const n = Number(await env.GB.get(rk)) || 0;
-  if (n >= 3) return J({ error: "You've signed a few times already. Try again later!" }, 429, headers);
-  await env.GB.put(rk, String(n + 1), { expirationTtl: 600 });
-  const ts = Date.now();
-  const entry = { name, message, ts };
-  const key = "gb:" + String(9999999999999 - ts).padStart(13, "0") + ":" + Math.random().toString(36).slice(2, 7);
-  await env.GB.put(key, "1", { metadata: entry });
+  const res = await addEntry(env, ip, b.name, b.message);
+  if (res.error) return J({ error: res.error }, res.status || 400, headers);
+  const entry = res.entry;
   return J({ ok: true, entry }, 200, headers);
 }
 
@@ -167,13 +180,25 @@ export default {
     while (msgs.length && msgs[0].role !== "user") msgs.shift();
     if (!msgs.length) return new Response(JSON.stringify({ error: "empty" }), { status: 400, headers });
     try {
-      const raw = await callLLM(env, msgs);
+      let raw = await callLLM(env, msgs);
+      let signed = null;
+      const sm = raw.match(/\[\[sign:([^|\]]{0,60})\|([^\]]{1,600})\]\]/i);
+      raw = raw.replace(/\[\[sign:[^\]]*\]\]/gi, "").trim();
+      if (sm) {
+        if (!env.GB) raw += "\n\n(Hmm, the guestbook isn't connected yet, so I couldn't post it.)";
+        else {
+          const res = await addEntry(env, ip, sm[1].trim() || "Anonymous", sm[2]);
+          if (res.error) raw += "\n\n(I couldn't post it: " + res.error + ")";
+          else signed = res.entry;
+        }
+      }
       const ALLOWED = ["research","projects","path","publications","blog_section","blog","home","github","email","guestbook"];
       let action = null;
       const m = raw.match(/\[\[action:([a-z_]+)\]\]/i);
       if (m && ALLOWED.includes(m[1].toLowerCase())) action = m[1].toLowerCase();
       const reply = raw.replace(/\[\[action:[^\]]*\]\]/gi, "").trim();
-      return new Response(JSON.stringify({ reply, action }), { headers });
+      if (signed) action = "signed";
+      return new Response(JSON.stringify({ reply, action, entry: signed }), { headers });
     } catch (e) {
       console.log("LLM error:", e && e.message);
       return new Response(JSON.stringify({ reply: "Hmm, my circuits are acting up. Please email him directly: ksy96782536@gmail.com", detail: String(e && e.message).slice(0, 200) }), { status: 502, headers });

@@ -40,6 +40,7 @@
     else if(a==='blog_section')go('blog');
     else if(a==='blog'){if(location.pathname!==BLOG)location.href=BLOG}
     else if(a==='guestbook'){if(location.pathname!==GBK)location.href=GBK}
+    else if(a==='signed'){const e=window.__karenEntry;if(location.pathname===GBK){window.dispatchEvent(new CustomEvent('karen:signed',{detail:e}))}else{actBtn('View guestbook →',()=>location.href=GBK)}}
     else if(a==='home'){if(!onHome())location.href=HOME;else window.scrollTo({top:0,behavior:'smooth'})}
     else if(a==='github'){const w=window.open(GH,'_blank','noopener');actBtn('Open GitHub ↗',()=>window.open(GH,'_blank','noopener'))}
     else if(a==='email'){copyEmail().then(ok=>{if(!ok){const b=actBtn('Copy '+EMAIL,()=>copyEmail(b))}else{actBtn('Copied ✓ '+EMAIL,()=>{})}})}
@@ -50,7 +51,7 @@
     const t=bubble('assistant','…'); t.classList.add('typing');
     let reply, action=null;
     if(!EP){reply="I'm still getting set up — my brain isn't plugged in yet! Meanwhile, you can email him at "+EMAIL+".";}
-    else{try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const j=await r.json();reply=j.reply||"Hmm, I lost my train of thought. Try again?";action=j.action||null;}catch(e){reply="I can't reach my brain right now. Please email him: "+EMAIL;}}
+    else{try{const r=await fetch(EP,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const j=await r.json();reply=j.reply||"Hmm, I lost my train of thought. Try again?";action=j.action||null;if(j.entry)window.__karenEntry=j.entry;}catch(e){reply="I can't reach my brain right now. Please email him: "+EMAIL;}}
     t.classList.remove('typing'); t.innerHTML=fmt(reply); hist.push({role:'assistant',content:reply}); save(); log.scrollTop=log.scrollHeight; busy=false;
     doAction(action);
   }

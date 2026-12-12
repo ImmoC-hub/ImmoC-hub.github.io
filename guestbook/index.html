@@ -3,7 +3,7 @@ layout: default
 title: Guestbook
 ---
 <div class="bloghead"><div class="lb mono">GUESTBOOK</div><h2 style="margin-bottom:10px">Leave a note</h2>
-<p style="color:var(--mut)">Say hi, share a thought, or just let me know you stopped by. No sign-in needed.</p></div>
+<p style="color:var(--mut)">Say hi, share a thought, or just let me know you stopped by. No sign-in needed — or ask Karen to write it for you.</p></div>
 
 <form class="gb-form" id="gb-form" autocomplete="off">
   <input id="gb-name" maxlength="40" placeholder="Your name" required>
@@ -56,6 +56,7 @@ title: Guestbook
     } catch(e) { status.textContent = e.message || 'Something went wrong.'; status.className = 'gb-status err'; }
     btn.disabled = false;
   };
+  window.addEventListener('karen:signed', ev => { if (!ev.detail) return; const empty = list.querySelector('.gb-empty'); if (empty) empty.remove(); list.prepend(card(ev.detail, true)); });
   load();
 })();
 </script>
