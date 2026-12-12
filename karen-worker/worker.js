@@ -4,6 +4,7 @@
 //   API_KEY       your LLM API key  (add as a *Secret*, never in code)
 //   MODEL         optional model name override
 //   ALLOWED_ORIGIN optional, default https://immoc-hub.github.io
+//   MESSAGES_URL  optional Anthropic-compatible endpoint (CNU gateway: https://factchat-cloud.mindlogic.ai/v1/gateway/claude/v1/messages/)
 
 const DEFAULT_MODEL = {
   anthropic: "claude-haiku-5-5",
@@ -70,7 +71,7 @@ async function callLLM(env, messages) {
   const provider = (env.PROVIDER || "anthropic").toLowerCase();
   const model = env.MODEL || DEFAULT_MODEL[provider];
   if (provider === "anthropic") {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
+    const r = await fetch(env.MESSAGES_URL || "https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "x-api-key": env.API_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json" },
       body: JSON.stringify({ model, max_tokens: 400, system: SYSTEM, messages }),

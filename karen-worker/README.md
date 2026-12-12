@@ -10,6 +10,7 @@
    - `API_KEY` : LLM API 키 → 반드시 **Secret** 타입으로
    - `PROVIDER` : `anthropic` / `openai` / `gemini` 중 하나 (Text)
    - (선택) `MODEL` : 모델 이름을 바꾸고 싶을 때
+   - (충남대 API 키 사용 시) `PROVIDER`=`anthropic`, `MESSAGES_URL`=`https://factchat-cloud.mindlogic.ai/v1/gateway/claude/v1/messages/`
 5. Worker 주소(예: `https://karen.<계정>.workers.dev`)를 `_config.yml`의 `karen_endpoint`에 넣기
 
 ## 안전장치
