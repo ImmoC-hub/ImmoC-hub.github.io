@@ -135,7 +135,8 @@ export default {
       const reply = raw.replace(/\[\[action:[^\]]*\]\]/gi, "").trim();
       return new Response(JSON.stringify({ reply, action }), { headers });
     } catch (e) {
-      return new Response(JSON.stringify({ reply: "Hmm, my circuits are acting up. Please email him directly: ksy96782536@gmail.com" }), { status: 502, headers });
+      console.log("LLM error:", e && e.message);
+      return new Response(JSON.stringify({ reply: "Hmm, my circuits are acting up. Please email him directly: ksy96782536@gmail.com", detail: String(e && e.message).slice(0, 200) }), { status: 502, headers });
     }
   },
 };
