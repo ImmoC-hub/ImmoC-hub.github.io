@@ -10,7 +10,7 @@ body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(v
 @keyframes p{50%{opacity:.3}}
 h1{font-family:'Space Grotesk',Pretendard;font-size:clamp(44px,8vw,88px);line-height:1.05;margin:26px 0 18px;letter-spacing:-.03em}
 h1 em{font-style:normal;color:var(--neon);text-shadow:0 0 28px rgba(var(--neon-rgb),.45)}
-.lead{font-size:clamp(16px,2vw,20px);color:var(--mut);max-width:640px}.lead b{color:var(--txt);font-weight:600}
+.lead{font-size:clamp(16px,2vw,20px);color:var(--mut);max-width:780px;line-height:1.7}.lead b{color:var(--txt);font-weight:600}
 .btns{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;transition:.2s}
 .b1{background:var(--neon);color:#0b0f0a;box-shadow:0 0 24px rgba(var(--neon-rgb),.35)}.b1:hover{transform:translateY(-2px);box-shadow:0 0 36px rgba(var(--neon-rgb),.6)}
@@ -188,3 +188,6 @@ html.theme-purple{--neon:#b388ff;--neon-rgb:179,136,255;--bg:#0d0a14;--card:#151
 .pz-terms{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.pz-terms span{font-size:11.5px;padding:3px 10px;border-radius:99px;border:1px solid rgba(var(--neon-rgb),.35);color:var(--neon)}
 .motto .mt-l{display:inline-block}
 .motto-lb{font-size:11px;letter-spacing:.3em;color:var(--neon);opacity:.8;margin-bottom:12px}
+.lead .ph{display:inline-block}
+h1 em .x{font-weight:500;margin:0 .06em;opacity:.9}
+@media(max-width:640px){.lead .br-lg{display:none}}
