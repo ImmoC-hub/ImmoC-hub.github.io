@@ -36,7 +36,8 @@
   function go(id){if(onHome()){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})}else{location.href=HOME+'#'+id}}
   function doAction(a){
     if(!a)return;
-    if(['research','projects','path','publications','prizes'].includes(a))go(a);
+    if(a==='path'||a==='who')go('who');
+    else if(['research','projects','publications','prizes'].includes(a))go(a);
     else if(a==='blog_section')go('blog');
     else if(a==='blog'){if(location.pathname!==BLOG)location.href=BLOG}
     else if(a==='guestbook'){if(location.pathname!==GBK)location.href=GBK}
